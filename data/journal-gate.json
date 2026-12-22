@@ -1,0 +1,1441 @@
+{
+  "schema_version": "1.0.0",
+  "name": "lit-source-gate",
+  "baseline_date": "2026-12-22",
+  "last_verified": "2026-12-22",
+  "rolling_window_years": 5,
+  "policy": {
+    "default_positive_threshold": "英文优先传统权威出版社非纯 OA、JCR Q1–Q2 口碑稳定期刊；中文限北大核心/CSSCI/CSCD/EI/卓越行动计划",
+    "matching": "先 ISSN/eISSN/ISSN-L 核实身份，再比对规范刊名、标准缩写与出版沿革；禁止标题子串模糊匹配",
+    "anti_bypass": "排除来源不得用于正文论点/表格/图形/参数/极值/统计样本/参考文献；禁止预印本、镜像、摘要、作者存档、二次转述绕过",
+    "insufficient_evidence": "不得降低门槛；转向合规传统期刊、权威学会会议论文集、原始试验报告、硕博论文、现行标准规范",
+    "audit_receipt": "核查日期 | 检索覆盖范围 | 已排除/待核条目数（按 DOI 或题名去重，无统计写“未统计”）| 关键证据缺口"
+  },
+  "publishers_banned": [
+    {
+      "name": "Frontiers Media",
+      "tier": 1,
+      "scope": "all",
+      "aliases": [
+        "Frontiers Media SA",
+        "Frontiers in",
+        "Frontiers Media"
+      ],
+      "doi_prefixes": [
+        "10.3389"
+      ],
+      "note": "全系列排除；不含非 Frontiers Media 出版的含 Frontiers 刊名期刊"
+    },
+    {
+      "name": "MDPI",
+      "tier": 1,
+      "scope": "all",
+      "aliases": [
+        "Multidisciplinary Digital Publishing Institute",
+        "MDPI AG"
+      ],
+      "doi_prefixes": [
+        "10.3390"
+      ],
+      "note": "全系列排除"
+    },
+    {
+      "name": "Hindawi",
+      "tier": 1,
+      "scope": "all",
+      "aliases": [
+        "Hindawi Publishing Corporation",
+        "Hindawi Limited"
+      ],
+      "doi_prefixes": [
+        "10.1155"
+      ],
+      "note": "含并入 Wiley 后停刊/更名/保留的遗留刊物；不得扩大到 Wiley 本部其他正常刊物"
+    },
+    {
+      "name": "SCIRP",
+      "tier": 1,
+      "scope": "all",
+      "aliases": [
+        "Scientific Research Publishing",
+        "科研出版社"
+      ],
+      "doi_prefixes": [],
+      "note": "全系列排除"
+    },
+    {
+      "name": "American Scientific Publishers",
+      "tier": 1,
+      "scope": "all",
+      "aliases": [
+        "ASP",
+        "American Scientific Publishers"
+      ],
+      "doi_prefixes": [],
+      "note": "2024 中科院集中预警 6 刊，全系列排除"
+    }
+  ],
+  "high_risk_publishers": [
+    {
+      "name": "Spandidos Publications",
+      "examples": [
+        "Oncology Letters",
+        "Oncology Reports",
+        "International Journal of Molecular Medicine"
+      ]
+    },
+    {
+      "name": "e-Century Publishing",
+      "examples": [
+        "International Journal of Clinical and Experimental Pathology",
+        "International Journal of Clinical and Experimental Medicine"
+      ]
+    },
+    {
+      "name": "Baishideng Publishing Group",
+      "aliases": [
+        "百世登"
+      ],
+      "examples": []
+    },
+    {
+      "name": "Tech Science Press",
+      "aliases": [
+        "TSP"
+      ],
+      "examples": []
+    },
+    {
+      "name": "AME Publishing Company",
+      "examples": []
+    },
+    {
+      "name": "Dove Medical Press",
+      "examples": []
+    },
+    {
+      "name": "AIMS Press",
+      "examples": []
+    }
+  ],
+  "doi_prefix_hints": {
+    "10.3389": "Frontiers Media（须核实出版商）",
+    "10.3390": "MDPI（须核实出版商）",
+    "10.1155": "Hindawi（须核实出版商，含 Wiley 遗留刊）"
+  },
+  "false_positive_guard": [
+    {
+      "title": "Frontiers of Structural and Civil Engineering",
+      "note": "非 Frontiers Media，严禁误杀"
+    },
+    {
+      "title": "Organic Chemistry Frontiers",
+      "note": "非 Frontiers Media，严禁误杀"
+    },
+    {
+      "title": "Inorganic Chemistry Frontiers",
+      "note": "非 Frontiers Media，严禁误杀"
+    },
+    {
+      "title": "Frontiers in Structural Civil Engineering 之类仅含关键词的刊名",
+      "note": "仅凭刊名含 Frontiers 或平台域名不能定案，须核实出版商"
+    }
+  ],
+  "journals": [
+    {
+      "title": "Mechanics of Advanced Materials and Structures",
+      "issn": [
+        "1537-6494",
+        "1537-6532"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.06",
+      "reason": "2025.06 On Hold → 2026.04 剔除 SCIE",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Science of the Total Environment",
+      "issn": [],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.10",
+      "reason": "2024.10 On Hold → 2025.11 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Chemosphere",
+      "issn": [],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.12",
+      "reason": "2024.12 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Results in Physics",
+      "issn": [],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.11",
+      "reason": "2025.11 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Molecular Liquids",
+      "issn": [],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.09",
+      "reason": "2024.09 On Hold → 2025.12 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Environmental Science and Pollution Research",
+      "issn": [
+        "0944-1344"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.10",
+      "reason": "2024.10 剔除；兼 2024 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Applied Nanoscience",
+      "issn": [],
+      "publisher": "Springer",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Renewable Materials",
+      "issn": [],
+      "publisher": "Tech Science Press",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Fresenius Environmental Bulletin",
+      "issn": [],
+      "publisher": "Parlar Scientific Publications",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Przeglad Elektrotechniczny",
+      "issn": [],
+      "publisher": "Sigma-NOT",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.12",
+      "reason": "2025.12 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Arabian Journal of Geosciences",
+      "issn": [],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2021",
+      "reason": "2021 剔除，持续缺席 SCIE/Scopus",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Multimedia Tools and Applications",
+      "issn": [
+        "1380-7501"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.10",
+      "reason": "2024.10 剔除；兼 2024 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Neural Computing and Applications",
+      "issn": [
+        "0941-0643",
+        "1433-3058"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024",
+      "reason": "2024 剔除 SCIE",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Computers in Biology and Medicine",
+      "issn": [],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.11",
+      "reason": "2025.11 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Cureus",
+      "issn": [],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.10",
+      "reason": "*Cureus Journal of Medical Science*；2025.10 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Bioengineered",
+      "issn": [
+        "2165-5979"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.05",
+      "reason": "2025.05 剔除；兼 2024 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "European Review for Medical and Pharmacological Sciences",
+      "issn": [],
+      "publisher": "Verduci Editore",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "World Journal of Clinical Cases",
+      "issn": [
+        "2307-8960"
+      ],
+      "publisher": "Baishideng",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023",
+      "reason": "2023 剔除；兼 2021/2023 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Annals of Palliative Medicine",
+      "issn": [
+        "2224-5820"
+      ],
+      "publisher": "AME",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除；兼 2021 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Annals of Translational Medicine",
+      "issn": [],
+      "publisher": "AME",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Minerva Pediatrics",
+      "issn": [],
+      "publisher": "Edizioni Minerva Medica",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2024.10",
+      "reason": "2024.10 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Food Science and Technology",
+      "issn": [
+        "0101-2061"
+      ],
+      "publisher": "SBCTA",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2023.03",
+      "reason": "2023.03 剔除；兼 2023 中科院预警",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Advancements in Life Sciences",
+      "issn": [],
+      "publisher": "",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.12",
+      "reason": "2025.12 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "TPM – Testing, Psychometrics, Methodology in Applied Psychology",
+      "issn": [],
+      "publisher": "",
+      "tier": 2,
+      "status": "delisted",
+      "date": "2025.12",
+      "reason": "2025.12 剔除",
+      "category": "WoS Editorial De-listing（质量/诚信剔除）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Alexandria Engineering Journal",
+      "issn": [
+        "1110-0168",
+        "2090-2670"
+      ],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.06",
+      "reason": "2026.06 On Hold，同期被 Scopus 剔除",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "IEEE Transactions on Intelligent Vehicles",
+      "issn": [
+        "2379-8858",
+        "2379-8904"
+      ],
+      "publisher": "IEEE",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024.07",
+      "reason": "2024.07 起 On Hold",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Soft Computing",
+      "issn": [
+        "1432-7643",
+        "1433-7479"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024",
+      "reason": "2024 年起 On Hold，大规模撤稿",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Intelligent & Fuzzy Systems",
+      "issn": [
+        "1064-1246",
+        "1875-8967"
+      ],
+      "publisher": "Sage/原 IOS Press",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024.04",
+      "reason": "2024.04 起 On Hold，撤稿超 1500 篇",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Optical and Quantum Electronics",
+      "issn": [
+        "0306-8919",
+        "1572-817X"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024.09",
+      "reason": "2024.09 起 On Hold，撤稿超 200 篇",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Biomass Conversion and Biorefinery",
+      "issn": [
+        "2190-6815"
+      ],
+      "publisher": "Springer Nature",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026",
+      "reason": "2026 在列 On Hold",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Biomedicine & Pharmacotherapy",
+      "issn": [
+        "0753-3322",
+        "1950-6007"
+      ],
+      "publisher": "Elsevier",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024.10",
+      "reason": "2024.10 起 On Hold",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Environmental Toxicology",
+      "issn": [
+        "1520-4081",
+        "1522-7278"
+      ],
+      "publisher": "Wiley",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2024.05",
+      "reason": "2024.05 起 On Hold",
+      "category": "WoS On Hold（高危）",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Surgery",
+      "issn": [
+        "1743-9191",
+        "1743-9159"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Annals of Medicine and Surgery",
+      "issn": [
+        "2049-0801"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Surgery Case Reports",
+      "issn": [
+        "2210-2612"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Surgery Open",
+      "issn": [
+        "2405-8572"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Surgery Protocols",
+      "issn": [
+        "2468-3574"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Surgery-Oncology",
+      "issn": [
+        "2471-3864"
+      ],
+      "publisher": "Wolters Kluwer / IJSPG",
+      "tier": 2,
+      "status": "on_hold",
+      "date": "2026.03",
+      "reason": "IJSPG 集团 6 刊 2026.03 起 On Hold",
+      "category": "医学 / 药学 / 毒理",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Computers & Electrical Engineering",
+      "issn": [
+        "0045-7906"
+      ],
+      "publisher": "Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2025",
+      "reason": "2025 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Wireless Personal Communications",
+      "issn": [
+        "0929-6212"
+      ],
+      "publisher": "Springer",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2025",
+      "reason": "2025 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Numerical Heat Transfer Part A-Applications",
+      "issn": [
+        "1040-7782"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2025",
+      "reason": "2025 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Natural Resources Forum",
+      "issn": [
+        "0165-0203"
+      ],
+      "publisher": "Wiley",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2025",
+      "reason": "2025 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Fuel",
+      "issn": [
+        "0016-2361"
+      ],
+      "publisher": "Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 引用操纵",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "CMES-Computer Modeling in Engineering & Sciences",
+      "issn": [
+        "1526-1492"
+      ],
+      "publisher": "Tech Science Press",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 国人占比畸高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Textile Research Journal",
+      "issn": [
+        "0040-5175"
+      ],
+      "publisher": "SAGE",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Industrial and Management Optimization",
+      "issn": [
+        "1547-5816"
+      ],
+      "publisher": "AIMS Press",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Energy Reports",
+      "issn": [
+        "2352-4847"
+      ],
+      "publisher": "Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 低",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Inorganic and Nano-Metal Chemistry",
+      "issn": [
+        "2470-1556"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Structural Chemistry",
+      "issn": [
+        "0022-4766"
+      ],
+      "publisher": "Springer/Pleiades",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Electrochemical Science",
+      "issn": [
+        "1452-3981"
+      ],
+      "publisher": "ESG/Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Mathematical Biosciences and Engineering",
+      "issn": [
+        "1547-1063"
+      ],
+      "publisher": "AIMS Press",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 国人占比畸高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "AIMS Mathematics",
+      "issn": [
+        "2473-6988"
+      ],
+      "publisher": "AIMS Press",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 低",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Scalable Computing-Practice and Experience",
+      "issn": [
+        "1895-1767"
+      ],
+      "publisher": "",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2025",
+      "reason": "2025 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Connection Science",
+      "issn": [
+        "0954-0091"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Microprocessors and Microsystems",
+      "issn": [
+        "0141-9331"
+      ],
+      "publisher": "Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 高/2023 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Control Automation and Systems",
+      "issn": [
+        "1598-6446"
+      ],
+      "publisher": "Springer",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Economic Research-Ekonomska Istrazivanja",
+      "issn": [
+        "1331-677X"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 低",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Radiologia Medica",
+      "issn": [
+        "0033-8362"
+      ],
+      "publisher": "Springer",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 引用操纵",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Psychiatria Danubina",
+      "issn": [
+        "0353-5053"
+      ],
+      "publisher": "",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 高/2024 论文工厂",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Alternative Therapies in Health and Medicine",
+      "issn": [
+        "1078-6791"
+      ],
+      "publisher": "",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 国人占比畸高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Experimental and Therapeutic Medicine",
+      "issn": [
+        "1792-0981"
+      ],
+      "publisher": "Spandidos",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 国人占比畸高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Tropical Journal of Pharmaceutical Research",
+      "issn": [
+        "1596-5996"
+      ],
+      "publisher": "",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2024",
+      "reason": "2024 国人占比畸高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Pharmazie",
+      "issn": [
+        "0031-7144"
+      ],
+      "publisher": "Govi-Verlag",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 高/2023 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Acta Medica Mediterranea",
+      "issn": [
+        "0393-6384"
+      ],
+      "publisher": "",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "American Journal of Translational Research",
+      "issn": [
+        "1943-8141"
+      ],
+      "publisher": "e-Century",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Clinical Laboratory Analysis",
+      "issn": [
+        "0887-8013"
+      ],
+      "publisher": "Wiley",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2023",
+      "reason": "2023 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "BioFactors",
+      "issn": [
+        "0951-6433"
+      ],
+      "publisher": "Wiley",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Mitochondrial DNA Part B-Resources",
+      "issn": [
+        "2380-2359"
+      ],
+      "publisher": "Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Molecular Therapy-Nucleic Acids",
+      "issn": [
+        "2162-2531"
+      ],
+      "publisher": "Cell Press/Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Experimental and Molecular Pathology",
+      "issn": [
+        "0014-4800"
+      ],
+      "publisher": "Elsevier",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 高",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Cellular and Molecular Medicine",
+      "issn": [
+        "1582-1838"
+      ],
+      "publisher": "Wiley",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Molecular Medicine Reports",
+      "issn": [
+        "1791-2997"
+      ],
+      "publisher": "Spandidos",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of International Medical Research",
+      "issn": [
+        "0300-0605"
+      ],
+      "publisher": "SAGE",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Cancer",
+      "issn": [
+        "1837-9664"
+      ],
+      "publisher": "Ivyspring",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Medical Science Monitor",
+      "issn": [
+        "1234-1010"
+      ],
+      "publisher": "ISI",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Aging-US",
+      "issn": [
+        "1945-4589"
+      ],
+      "publisher": "Impact Journals",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "OncoTargets and Therapy",
+      "issn": [
+        "1178-6930"
+      ],
+      "publisher": "Dove/Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Cancer Management and Research",
+      "issn": [
+        "1179-1322"
+      ],
+      "publisher": "Dove/Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Cancer Cell International",
+      "issn": [
+        "1475-2867"
+      ],
+      "publisher": "BMC/Springer Nature",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 中",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of General Medicine",
+      "issn": [
+        "1178-7074"
+      ],
+      "publisher": "Dove/Taylor & Francis",
+      "tier": 3,
+      "status": "cas_warning",
+      "date": "2021",
+      "reason": "2021 低",
+      "category": "中科院《国际期刊预警名单》",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Civil and Environmental Engineering",
+      "issn": [
+        "1336-5835",
+        "2199-6512"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Earthquake and Tsunami",
+      "issn": [
+        "1793-4311",
+        "1793-7116"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Journal of Computational Methods in Sciences and Engineering",
+      "issn": [
+        "1472-7978",
+        "1875-8983"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Engineering and Geosciences",
+      "issn": [
+        "2548-0960"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "International Journal of Power and Energy Systems",
+      "issn": [
+        "1078-3466",
+        "1710-2243"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Jordan Journal of Mechanical and Industrial Engineering",
+      "issn": [
+        "1995-6665"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Engineering Letters",
+      "issn": [
+        "1816-093X",
+        "1816-0948"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "TeMA-Journal of Land Use Mobility and Environment",
+      "issn": [
+        "1970-9889",
+        "1970-9870"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Transactions of FAMENA",
+      "issn": [
+        "1333-1124"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "under_review",
+      "date": "",
+      "reason": "2026 新锐分区 Under Review",
+      "category": "1. **2026 新锐分区 “Under Re",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Heliyon",
+      "issn": [
+        "2405-8440"
+      ],
+      "publisher": "Elsevier/Cell Press；2024.09–2026.05 长期 On Hold 并整改撤稿 687 篇，虽已恢复检索但争议极大",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "国内高校/三甲负面清单高频巨型 OA 刊",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "PLoS ONE",
+      "issn": [],
+      "publisher": "PLOS",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "国内高校/三甲负面清单高频巨型 OA 刊",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Scientific Reports",
+      "issn": [],
+      "publisher": "Springer Nature",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "国内高校/三甲负面清单高频巨型 OA 刊",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "IEEE Access",
+      "issn": [],
+      "publisher": "IEEE；曾列 2020 中科院中预警",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "国内高校/三甲负面清单高频巨型 OA 刊",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "Medicine",
+      "issn": [],
+      "publisher": "Wolters Kluwer；曾列 2020 中科院高预警",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "Baltimore",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "CMC-Computers Materials & Continua",
+      "issn": [],
+      "publisher": "Tech Science Press",
+      "tier": 4,
+      "status": "mega_oa",
+      "date": "",
+      "reason": "国内高校/三甲负面清单高频巨型 OA 刊",
+      "category": "2. **国内高校/三甲医院负面清单高频点名的综",
+      "decision": "BLOCK"
+    },
+    {
+      "title": "eLife",
+      "issn": [
+        "2050-084X"
+      ],
+      "publisher": "eLife Sciences",
+      "tier": 4,
+      "status": "esci_transfer",
+      "date": "2024.11",
+      "reason": "因“先发表后评审”模式移出 SCIE 转入 ESCI（无 IF），非论文工厂；按任务是否硬性要求 SCIE 分区决定",
+      "category": "特殊状态",
+      "decision": "REVIEW"
+    },
+    {
+      "title": "Journal of Geology",
+      "issn": [
+        "0022-1376"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "cease",
+      "date": "2026.08",
+      "reason": "2026.08 移出 WoS 系正常停刊（Cease），历史文献可正常引用",
+      "category": "特殊状态",
+      "decision": "ALLOW_WITH_NOTE"
+    },
+    {
+      "title": "Acta Virologica",
+      "issn": [
+        "0001-723X"
+      ],
+      "publisher": "",
+      "tier": 4,
+      "status": "cease",
+      "date": "2026.08",
+      "reason": "2026.08 移出 WoS 系正常停刊（Cease），历史文献可正常引用",
+      "category": "特殊状态",
+      "decision": "ALLOW_WITH_NOTE"
+    }
+  ],
+  "update_sources": [
+    {
+      "name": "Clarivate Master Journal List (MJL)",
+      "url": "https://mjl.clarivate.com/",
+      "what": "On Hold / Editorial De-listing / SCIE-ESCI 状态"
+    },
+    {
+      "name": "Clarivate 期刊 On Hold 与剔除公告",
+      "url": "https://clarivate.com/blog/",
+      "what": "季度撤稿与剔除动态"
+    },
+    {
+      "name": "Retraction Watch / Retraction Watch Database",
+      "url": "https://retractionwatch.com/retraction-watch-database-user-guide/",
+      "what": "异常撤稿、论文工厂线索"
+    },
+    {
+      "name": "中科院《国际期刊预警名单》",
+      "url": "https://www.is.ac.cn/",
+      "what": "2025 版为最终官方版；2026-03-27 起停更分区表与预警名单"
+    },
+    {
+      "name": "新锐分区 Under Review 动态标记",
+      "url": "https://www.xinrui.io/",
+      "what": "2026 起动态更新的工程刊风险标记"
+    },
+    {
+      "name": "西南交通大学科研公告",
+      "url": "https://www.swjtu.edu.cn/",
+      "what": "校内期刊负面清单/不予认定/不予报销公告"
+    },
+    {
+      "name": "同济大学 / 清华大学 / 哈尔滨工业大学科研院公告",
+      "url": "https://www.tongji.edu.cn/",
+      "what": "国内高校负面清单交叉验证"
+    },
+    {
+      "name": "Crossref REST API",
+      "url": "https://api.crossref.org/works/",
+      "what": "按 DOI 核实出版商与刊名（反幻觉）"
+    },
+    {
+      "name": "OpenAlex API",
+      "url": "https://api.openalex.org/works/",
+      "what": "按 ISSN/DOI 交叉核对来源元数据"
+    }
+  ]
+}
